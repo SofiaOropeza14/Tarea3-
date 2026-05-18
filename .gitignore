@@ -1,0 +1,43 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos de logs
+*.log
+
+# Caché de editores
+.vscode/
+.idea/
+
+# Archivos temporales
+*.tmp
+*.temp
+~* 
+*.swp
+*.swo
+
+# Archivos de despliegue local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Archivos de imagen temporales y de edición
+*.psd
+*.ai
+*.sketch
+
+# Dependencias / build
+node_modules/
+build/
+dist/
+
+# Archivos de sistema del entorno
+.env
+.env.local
+.env.*.local
+
+# Archivos de backup
+*.bak
+*.old
+*~

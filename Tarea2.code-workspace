@@ -1,0 +1,20 @@
+{
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "editor.formatOnSave": true,
+        "editor.tabSize": 4,
+        "files.encoding": "utf8",
+        "liveServer.settings.donotShowInfoMsg": true
+    },
+    "extensions": {
+        "recommendations": [
+            "ritwickdey.LiveServer",
+            "esbenp.prettier-vscode",
+            "ms-vscode.vscode-json"
+        ]
+    }
+}

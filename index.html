@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookInfo - Información de Libros</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- HEADER/NAVEGACIÓN -->
+    <header class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <span class="book-icon">📚</span>
+                <h1>BookInfo</h1>
+            </div>
+            <nav class="navbar-menu">
+                <a href="#" class="nav-link active">Inicio</a>
+                <a href="#explorar" class="nav-link">Explorar</a>
+                <a href="#mis-libros" class="nav-link">Mis Libros</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+        <!-- SECCIÓN DE UPLOAD -->
+        <section id="upload-section" class="upload-section">
+            <h2>Sube una foto de un libro para obtener información</h2>
+            
+            <!-- Área de drag-and-drop -->
+            <div class="drop-zone" id="dropZone">
+                <div class="drop-zone-content">
+                    <span class="drop-icon">📷</span>
+                    <p>Arrastra una foto aquí o haz clic para seleccionar</p>
+                </div>
+                <input type="file" id="fileInput" class="file-input" accept="image/*">
+            </div>
+
+            <!-- Preview de imagen -->
+            <div id="imagePreview" class="image-preview hidden">
+                <img id="previewImg" src="" alt="Preview">
+                <div class="preview-actions">
+                    <button id="analyzeBtn" class="btn-primary">🤖 Identificar Libro</button>
+                    <button id="closePreview" class="btn-secondary">Cancelar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE RESULTADOS (inicialmente oculta) -->
+        <section id="results-section" class="results-section hidden">
+            <div class="results-container">
+                
+                <!-- Tarjeta del Libro -->
+                <div class="book-card-section">
+                    <div class="book-card">
+                        <img id="bookImage" src="" alt="Portada del libro" class="book-image">
+                    </div>
+                </div>
+
+                <!-- Panel Datos del Libro -->
+                <div class="info-panel datos-panel">
+                    <h3>📖 Datos del Libro</h3>
+                    <div class="data-item">
+                        <label>Título:</label>
+                        <p id="bookTitulo"></p>
+                    </div>
+                    <div class="data-item">
+                        <label>Autor:</label>
+                        <p id="bookAutor"></p>
+                    </div>
+                    <div class="data-item">
+                        <label>Año de Edición:</label>
+                        <p id="bookAnio"></p>
+                    </div>
+                    <div class="data-item">
+                        <label>Género:</label>
+                        <p id="bookGenero"></p>
+                    </div>
+                    <div class="data-item">
+                        <label>Valoración:</label>
+                        <p id="bookValoracion" class="stars"></p>
+                    </div>
+                </div>
+
+                <!-- Panel Sinopsis y Temas -->
+                <div class="info-panel sinopsis-panel">
+                    <h3>💡 Sinopsis y Temas</h3>
+                    <div class="sinopsis-content">
+                        <h4>Sinopsis</h4>
+                        <p id="bookSinopsis"></p>
+                    </div>
+                    <div class="temas-content">
+                        <h4>Temas Clave</h4>
+                        <ul id="bookTemas" class="temas-list"></ul>
+                    </div>
+                </div>
+
+                <!-- Panel Detalles Adicionales -->
+                <div class="info-panel detalles-panel">
+                    <h3>🎓 Detalles Adicionales</h3>
+                    <div class="data-item">
+                        <label>Estructura:</label>
+                        <p id="bookEstructura"></p>
+                    </div>
+                    <div class="data-item">
+                        <label>Traducciones:</label>
+                        <p id="bookTraducciones"></p>
+                    </div>
+                    <div class="data-item">
+                        <label>Impacto:</label>
+                        <p id="bookImpacto"></p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Cita Destacada -->
+            <div class="featured-quote">
+                <blockquote id="bookCita"></blockquote>
+            </div>
+
+            <!-- Libros Relacionados -->
+            <div class="related-section">
+                <h3>📚 Libros Relacionados</h3>
+                <div id="relatedBooks" class="related-books-grid"></div>
+            </div>
+
+            <!-- Botón para cargar otro libro -->
+            <div class="action-buttons">
+                <button id="resetBtn" class="btn-secondary">Cargar Otro Libro</button>
+                <button id="saveBtn" class="btn-secondary">Guardar en Mis Libros</button>
+            </div>
+        </section>
+
+        <!-- SECCIÓN EXPLORAR (oculta inicialmente) -->
+        <section id="explorar" class="explorar-section hidden">
+            <h2>Explora Nuestros Libros</h2>
+            <div id="allBooksGrid" class="all-books-grid"></div>
+        </section>
+
+        <!-- SECCIÓN MIS LIBROS (oculta inicialmente) -->
+        <section id="mis-libros" class="mis-libros-section hidden">
+            <h2>Mis Libros Guardados</h2>
+            <div id="savedBooksGrid" class="saved-books-grid"></div>
+            <p id="noSavedBooks" class="empty-message">No tienes libros guardados aún</p>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 BookInfo - Plataforma de Información sobre Libros</p>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p id="loadingText">🤖 El agente de IA está analizando tu imagen...</p>
+            <p class="loading-sub">Identificando el libro con visión artificial</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>
